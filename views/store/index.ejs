@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+  </head>
+
+  <body>
+    <%- include('../partials/nav') %>
+      <main>
+        <div class="container">
+          <div class="content-card">
+            <div class="nav-center">
+              <h1>Welcome to airbnb index Page</h1>
+            </div>
+
+            <ul class="homes-grid">
+              <% registeredHouses.forEach(home=> {
+                const photoUrl = home.PhotoURL || home.photoUrl || '';
+                const houseName = home.homeName || 'Untitled stay';
+                const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
+                const location = home.Location || 'Location not specified';
+                const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
+                %>
+                <li class="home-card">
+                    <% 
+                      // Handle both array and string PhotoURL
+                      let displayPhoto = '';
+                      if (Array.isArray(photoUrl) && photoUrl.length > 0) {
+                        displayPhoto = photoUrl[0];
+                      } else if (typeof photoUrl === 'string') {
+                        displayPhoto = photoUrl;
+                      }
+                    %>
+                  <div class="home-image-placeholder <%= displayPhoto ? 'has-photo' : '' %>"
+                    style=" <%= displayPhoto ? 'background-image:url(' + displayPhoto + ');' : '' %>">
+                  </div>
+                  <div class="home-card-body">
+                    <div class="home-card-header">
+                      <h3>
+                        <%= houseName %>
+                      </h3>
+                      <span class="home-badge">New</span>
+                    </div>
+                    <p class="home-location">
+                      <%= location %>
+                    </p>
+                    <div class="home-meta">
+                      <div class="home-info-row">
+                        <span class="home-price">
+                          <%= price %>
+                        </span>
+                        <span class="home-rating">
+                          <%= rating %>
+                        </span>
+                      </div>
+                      <div class="home-action-row">
+                        <button class="home-badge" style="width: 100%; justify-content: center;"> Book </button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <% }) %>
+            </ul>
+          </div>
+        </div>
+      </main>
+  </body>
+
+  </html>

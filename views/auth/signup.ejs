@@ -1,0 +1,120 @@
+ <%- include('../partials/head') %>
+  </head>
+  <body>
+   <%- include('../partials/nav') %>
+    <main>
+      <div class="form-container">
+        <h2 style="text-align: center; color: #1e293b; font-size: 1.875rem; font-weight: 800; margin-bottom: 2rem;">Create Your Account</h2>
+        
+        <% if (errors && errors.length > 0) { %>
+          <div style="background-color: #fee2e2; border: 1px solid #ef4444; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1.5rem;">
+            <h3 style="color: #dc2626; font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem 0;">Please fix the following errors:</h3>
+            <ul style="margin: 0; padding-left: 1.5rem; color: #991b1b;">
+              <% errors.forEach(error => { %>
+                <li style="margin-bottom: 0.25rem;"><%= error.msg %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+        
+        <form action="/signup" method="POST">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="firstName" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">First Name</label>
+              <div style="position: relative;">
+                <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                  </svg>
+                </span>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required style="padding-left: 2.5rem; width: 100%;" value="<%= oldInput.firstName || '' %>">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="lastName" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">Last Name</label>
+              <div style="position: relative;">
+                <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                  </svg>
+                </span>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" required style="padding-left: 2.5rem; width: 100%;" value="<%= oldInput.lastName || '' %>">
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact No field removed based on mockup, or kept if needed? Mockup doesn't show it, but backend might need it. I will keep it but make it full width if present, or remove it if strictly following visual. Let's keep it for functionality but style it. Actually the user said "make this UI Lookalike". The image does NOT have contact number. I will comment it out or put it at the end to match visually primarily. Let's comment it out to match visual, but user might need it. I'll add it as a hidden field or just standard field. Let's keep it as standard full width for now, or maybe remove it as per "Lookalike". I will remove it to be safe on "Lookalike" request, assuming the User knows what they want. Wait, removing fields might break backend. I'll keep it but style it nicely, or maybe the user doesn't care about that field. I'll keep it as a standard field for now to avoid breaking backend. -->
+          <div class="form-group">
+             <label for="contactNo" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">Contact No.</label>
+             <input type="number" id="contactNo" name="contactNo" placeholder="Contact No." required style="width: 100%;" value="<%= oldInput.contactNo || '' %>">
+          </div>
+
+          <div class="form-group">
+            <label for="email" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">Email Address</label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                </svg>
+              </span>
+              <input type="email" id="email" name="email" placeholder="your.email@example.com" required style="padding-left: 2.5rem; width: 100%;" value="<%= oldInput.email || '' %>">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">Password</label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                </svg>
+              </span>
+              <input type="password" id="password" name="password" placeholder="Enter Your Password" required style="padding-left: 2.5rem; width: 100%;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" style="font-size: 0.875rem; color: #4b5563; font-weight: 600; margin-bottom: 0.5rem; display: block;">Confirm Password</label>
+            <div style="position: relative;">
+               <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                </svg>
+              </span>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Your Password" required style="padding-left: 2.5rem; width: 100%; border: 2px solid #ef4444;">
+            </div>
+          </div>
+
+          <div class="form-control" style="border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1.5rem; margin-top: 2rem; background-color: #f9fafb;">
+            <label class="form-label" style="display: block; margin-bottom: 1rem; font-weight: 700; color: #4b5563;">I want to register as:</label>
+            <div style="display: flex; gap: 2rem; align-items: center;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin: 0; font-weight: 600; font-size: 1rem;">
+                <input type="radio" name="userType" value="guest" id="guest" style="margin: 0; width: auto; cursor: pointer; accent-color: #3b82f6;" checked> 
+                <span>Guest</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin: 0; font-weight: 600; font-size: 1rem;">
+                <input type="radio" name="userType" value="host" id="host" style="margin: 0; width: auto; cursor: pointer; accent-color: #3b82f6;"> 
+                <span>Host</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-control" style="border: none; padding: 0; margin-top: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+            <input type="checkbox" name="terms" id="terms" required style="margin: 0; width: auto; cursor: pointer; width: 1rem; height: 1rem;">
+            <label for="terms" style="margin: 0; cursor: pointer; font-size: 1rem; color: #4b5563;">I agree to the <span style="color: #ef4444; font-weight: 500;">terms and conditions</span></label>
+          </div>
+
+          <button type="submit" class="btn btn-full" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; background-color: #ef4444; border-radius: 0.5rem; padding: 1rem; font-size: 1rem; font-weight: 600;">
+            Register 
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-top: 2px;">
+              <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8Z"/>
+            </svg>
+          </button>
+        </form>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+          <a href="/" class="back-link">← Back to Home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

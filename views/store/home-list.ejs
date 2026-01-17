@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+  </head>
+
+  <body>
+    <%- include('../partials/nav') %>
+      <main>
+        <div class="container">
+          <div class="content-card">
+            <h2>Here are our Registered Homes</h2>
+            <p>Register your home and start hosting guests today!</p>
+            <ul class="homes-grid">
+              <% registeredHouses.forEach((home, index)=> {
+                const photoUrl = home.PhotoURL || home.photoUrl || '';
+                const houseName = home.homeName || 'Untitled stay';
+                const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
+                const location = home.Location || 'Location not specified';
+                const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
+                const homeId = home._id || index;
+                %>
+                <li class="home-card">
+                  <div class="home-image-container" style="height: 240px; overflow: hidden; background: #f3f4f6; position: relative; display: flex; align-items: center; justify-content: center;">
+                    <% 
+                      // Handle both array and string PhotoURL
+                      let displayPhoto = '';
+                      if (Array.isArray(photoUrl) && photoUrl.length > 0) {
+                        displayPhoto = photoUrl[0];
+                      } else if (typeof photoUrl === 'string') {
+                        displayPhoto = photoUrl;
+                      }
+                    %>
+                    <% if (displayPhoto) { %>
+                      <img src="<%= displayPhoto %>" alt="<%= houseName %>" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                    <% } else { %>
+                       <div style="width: 100%; height: 100%; position: absolute; top:0; left:0; background: linear-gradient(135deg, #f97316, #ec4899, #6366f1);"></div>
+                       <div style="width: 100%; height: 100%; position: absolute; top:0; left:0; background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.25), transparent 55%);"></div>
+                    <% } %>
+                  </div>
+                  <div class="home-card-body">
+                    <div class="home-card-header">
+                      <h3>
+                        <%= houseName %>
+                      </h3>
+                      <span class="home-badge">New</span>
+                    </div>
+                    <p class="home-location">
+                      <%= location %>
+                    </p>
+                    <div class="home-meta">
+                      <div class="home-info-row">
+                        <span class="home-price">
+                          <%= price %>
+                        </span>
+                        <span class="home-rating">
+                          <%= rating %>
+                        </span>
+                      </div>
+                      <div class="home-action-row">
+                        <form action="/favourite-list" method="post" style="display:inline;">
+                          <input type="hidden" name="id" value="<%= home._id || homeId %>">
+                          <button type="submit" class="btn-ghost">Add to Favourites</button>
+                        </form>
+                        <a href="/homes/<%= homeId %>" class="btn-cta">Details</a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <% }) %>
+            </ul>
+          </div>
+        </div>
+      </main>
+  </body>
+
+  </html>

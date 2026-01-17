@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+<%- include('../partials/nav') %>
+    <main>
+      <div class="container">
+        <div class="content-card">
+          <h2>Hey Host! here are your registered homes..</h2>
+          <ul class="homes-grid">
+            <% registeredHouses.forEach(home => { 
+                 const photoUrl = home.PhotoURL || home.photoUrl || '';
+                 const houseName = home.houseNames || home.houseName || 'Untitled stay';
+                 const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
+                 const location = home.Location || 'Location not specified';
+                 const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
+            %>
+              <li class="home-card">
+                <div
+                  class="home-image-placeholder <%= photoUrl ? 'has-photo' : '' %>"
+                  style=" <%= photoUrl ? 'background-image:url(' + photoUrl + ');' : '' %>"
+                >
+              </div>
+                <div class="home-card-body">
+                  <div class="home-card-header">
+                    <h3><%= houseName %></h3>
+                    <span class="home-badge">New</span>
+                  </div>
+                  <p class="home-location"><%= location %></p>
+                  <div class="home-meta">
+                    <span class="home-price"><%= price %></span>
+                    <span class="home-rating"><%= rating %></span>
+                    <button class="home-badge"> Book </button>
+                  </div>
+                  <a href="/admin/edit-home/<%= home._id %>?editing=true" class="edit-btn">Edit</a>
+                  <form action="/admin/delete-home/<%= home._id %>" method="post" style="display:inline;">
+                    <button type="submit" class="delete-btn">Delete</button>
+                  </form>
+                </div>
+        
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

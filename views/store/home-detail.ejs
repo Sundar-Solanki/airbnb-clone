@@ -1,0 +1,95 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main>
+      <div class="container">
+        <% if (home) { 
+             const photoUrl = home.PhotoURL || home.photoUrl || '';
+             const houseName = home.houseNames || home.houseName || 'Untitled stay';
+             const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
+             const location = home.Location || 'Location not specified';
+             const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
+        %>
+          <div class="content-card">
+            <div class="home-detail-header">
+              <h2><%= home.houseName %></h2>
+              <span class="home-badge">Details</span>
+            </div>
+            <div class="home-detail-body">
+              <% 
+                // Handle both array and string PhotoURL
+                let photos = [];
+                if (Array.isArray(photoUrl) && photoUrl.length > 0) {
+                  photos = photoUrl;
+                } else if (typeof photoUrl === 'string' && photoUrl.trim() !== '') {
+                  photos = [photoUrl];
+                }
+              %>
+              
+              <% if (photos.length > 0) { %>
+                <div style="position: relative; margin-bottom: 1.5rem;">
+                  <div id="imageGallery" style="width: 100%; height: 400px; background: #f3f4f6; border-radius: 8px; overflow: hidden; position: relative;">
+                    <% photos.forEach((photo, index) => { %>
+                      <div class="gallery-image" style="display: <%= index === 0 ? 'block' : 'none' %>; width: 100%; height: 100%; background-image: url('<%= photo %>'); background-size: cover; background-position: center;"></div>
+                    <% }); %>
+                  </div>
+                  
+                  <% if (photos.length > 1) { %>
+                    <button onclick="changeImage(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; font-size: 18px;">❮</button>
+                    <button onclick="changeImage(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; font-size: 18px;">❯</button>
+                    
+                    <div style="text-align: center; margin-top: 10px;">
+                      <% photos.forEach((photo, index) => { %>
+                        <span onclick="showImage(<%= index %>)" style="display: inline-block; width: 12px; height: 12px; margin: 0 5px; background: <%= index === 0 ? '#333' : '#ccc' %>; border-radius: 50%; cursor: pointer;" class="gallery-dot"></span>
+                      <% }); %>
+                    </div>
+                    
+                    <script>
+                      let currentImageIndex = 0;
+                      const images = document.querySelectorAll('.gallery-image');
+                      const dots = document.querySelectorAll('.gallery-dot');
+                      
+                      function showImage(index) {
+                        images.forEach(img => img.style.display = 'none');
+                        dots.forEach(dot => dot.style.background = '#ccc');
+                        
+                        currentImageIndex = index;
+                        images[currentImageIndex].style.display = 'block';
+                        dots[currentImageIndex].style.background = '#333';
+                      }
+                      
+                      function changeImage(direction) {
+                        currentImageIndex += direction;
+                        if (currentImageIndex >= images.length) currentImageIndex = 0;
+                        if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+                        showImage(currentImageIndex);
+                      }
+                    </script>
+                  <% } %>
+                </div>
+              <% } else { %>
+                <div style="width: 100%; height: 400px; background: linear-gradient(135deg, #f97316, #ec4899, #6366f1); border-radius: 8px; margin-bottom: 1.5rem;"></div>
+              <% } %>
+              <div class="home-detail-meta">
+                <p class="home-location"><strong>Location:</strong> <%= location %></p>
+                <p class="home-price"><strong>Price:</strong> <%= price %></p>
+                <p class="home-rating"><strong>Rating:</strong> <%= rating %></p>
+              </div>
+            </div>
+            <div class="home-detail-actions">
+              <a href="/homes" class="home-badge">Back to list</a>
+              <button class="btn-cta">Book</button>
+            </div>
+          </div>
+          <%- include('../partials/favourites') %>
+        <% } else { %>
+          <div class="content-card">
+            <h2>Home not found</h2>
+            <a href="/homes" class="home-badge">Back to list</a>
+          </div>
+        <% } %>
+      </div>
+    </main>
+  </body>
+</html>

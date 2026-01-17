@@ -1,0 +1,95 @@
+ <%- include('../partials/head') %>
+  </head>
+  <body>
+   <%- include('../partials/nav') %>
+    <main>
+      <div class="form-container">
+        <h2><%= editing ? "Edit" : "Register" %> Your Home Here </h2>
+        <form action="/admin/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <input type="hidden" name ="id" value="<%= editing ? home._id : '' %>" />
+            <label for="houseName"></label>
+            <input
+              type="text"
+              id="houseName"
+              value="<%= editing ? home.houseName : '' %>"
+              name="houseName"
+              placeholder="Enter the name of your house"
+              required
+              autocomplete="off"
+            />
+            <label for="Price"></label>
+            <input
+              type="number"
+              id="Price"
+               value="<%= editing ? home.Price : '' %>"
+              name="Price"
+              placeholder="Price Per Night"
+              required
+              autocomplete="off"
+            />
+            <label for="Location"></label>
+            <input type="text" id="Location" name="Location"  value="<%= editing ? home.Location : '' %>" placeholder="Enter Location"/>
+            <label for="Rating"> </label>
+            <input type="number" id="Rating" name="Rating"  value="<%= editing ? home.Rating : '' %>" placeholder="Enter Rating"/>
+            <label for="PhotoURL"></label>
+             <input
+              type="text"
+              id="PhotoURL"
+              value="<%= editing ? home.PhotoURL : '' %>"
+              name="PhotoURL"
+              placeholder="PhotoURL (or upload file below)"
+              autocomplete="off"
+            />
+            
+            <% if (editing && home.PhotoURL) { 
+              let existingPhotos = [];
+              if (Array.isArray(home.PhotoURL)) {
+                existingPhotos = home.PhotoURL;
+              } else if (typeof home.PhotoURL === 'string' && home.PhotoURL.trim() !== '') {
+                existingPhotos = [home.PhotoURL];
+              }
+            %>
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Current Images:</label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <% existingPhotos.forEach((photo, index) => { %>
+                    <div style="position: relative; width: 120px; height: 120px; border: 2px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                      <img src="<%= photo %>" alt="Home image <%= index + 1 %>" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                  <% }); %>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #6b7280;">New images will be added to existing ones</p>
+              </div>
+            <% } %>
+            
+            <label for="photo">Upload Additional Photo(s)</label>
+            <input
+              type="file"
+              id="photo"
+              name="photo"
+              accept=".jpg, .jpeg, .png"
+              multiple
+              class="w-full px-4 py-2 mb-4 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            />
+            <p style="font-size: 0.875rem; color: #6b7280; margin-top: -0.5rem; margin-bottom: 1rem;">
+              Accepted formats: JPG, JPEG, PNG (max 5 images)
+            </p>
+            
+            <textarea
+              name="description"
+              placeholder="Describe your home"><%= editing ? home.description : '' %></textarea>
+          </div>
+   <input
+  type="submit"
+  value="<%= editing ? 'Update Home' : 'Register Home' %>"
+  class="btn btn-full"
+/>
+        </form>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+          <a href="/" class="back-link">← Back to Home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
