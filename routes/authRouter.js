@@ -1,5 +1,3 @@
-
-
 // External Module
 const express = require('express');
 const { check } = require('express-validator');
@@ -10,7 +8,7 @@ const authController = require('../controllers/authController');
 
 authRouter.get('/login', authController.getLogin);
 authRouter.post('/login', authController.postLogin); 
-authRouter.post('/logout',authController.postLogout);
+authRouter.post('/logout', authController.postLogout);
 authRouter.get('/signup', authController.getSignup);
 
 // Signup validation
@@ -44,17 +42,10 @@ authRouter.post('/signup', [
   // Password validation
   check('password')
     .isLength({ min: 3 })
-    .withMessage('Password must be at least 8 characters long')
-    .matches(/[a-z]/)
-    .withMessage('Password must contain at least one lowercase letter')
-    // .matches(/[A-Z]/)
-    .withMessage('Password must contain at least one uppercase letter')
-    // .matches(/[!@#$%^&*(),.?":{}|<>]/)
-    .withMessage('Password must contain at least one special character'),
+    .withMessage('Password must be at least 3 characters long'),
 
   // Confirm Password validation
   check('confirmPassword')
-    .trim()
     .custom((value, { req }) => {
       if (value !== req.body.password) {
         throw new Error('Passwords do not match');
@@ -81,4 +72,4 @@ authRouter.post('/signup', [
     })
 ], authController.postSignup);
 
-module.exports = authRouter;   
+module.exports = authRouter;

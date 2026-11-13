@@ -6,39 +6,52 @@
       <div class="container">
         <div class="content-card">
           <h2> <b>Here are our Favourites Homes.. </b></h2>
-          <!-- <p>Register your home and start hosting guests today!</p> -->
-          <ul class="homes-grid">
-            <% favouriteHomes.forEach(home => { 
-                 const photoUrl = home.PhotoURL || home.photoUrl || '';
-                 const houseName = home.homeName || 'Untitled stay';
-                 const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
-                 const location = home.Location || 'Location not specified';
-                 const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
-            %>
-              <li class="home-card">
-                <div
-                  class="home-image-placeholder <%= photoUrl ? 'has-photo' : '' %>"
-                  style=" <%= photoUrl ? 'background-image:url(' + photoUrl + ');' : '' %>"
-                >
-              </div>
-                <div class="home-card-body">
-                  <div class="home-card-header">
-                    <h3><%= houseName %></h3>
-                    <span class="home-badge">New</span>
+          <% const validFavourites = (favouriteHomes || []).filter(h => h != null); %>
+          <% if (validFavourites.length === 0) { %>
+            <div style="padding: 2rem 0; text-align: center;">
+              <p style="font-size: 1.125rem; color: #64748b; margin-bottom: 1.5rem;">You haven't added any favorite homes yet.</p>
+              <a href="/homes" class="btn">Explore Homes</a>
+            </div>
+          <% } else { %>
+            <ul class="homes-grid">
+              <% validFavourites.forEach(home => { 
+                   const photoUrl = home.PhotoURL || home.photoUrl || '';
+                   let displayPhoto = '';
+                   if (Array.isArray(photoUrl) && photoUrl.length > 0) {
+                     displayPhoto = photoUrl[0];
+                   } else if (typeof photoUrl === 'string') {
+                     displayPhoto = photoUrl;
+                   }
+                   const houseName = home.houseName || home.houseNames || home.homeName || 'Untitled stay';
+                   const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
+                   const location = home.Location || 'Location not specified';
+                   const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
+              %>
+                <li class="home-card">
+                  <div
+                    class="home-image-placeholder <%= displayPhoto ? 'has-photo' : '' %>"
+                    style=" <%= displayPhoto ? 'background-image:url(' + displayPhoto + ');' : '' %>"
+                  >
                   </div>
-                  <p class="home-location"><%= location %></p>
-                  <div class="home-meta">
-                  <span class="home-price"><%= price %></span>
-                  <span class="home-rating"><%= rating %></span>
-                    <button class="btn-cta">Book</button>
-                    <form action="/favourites/delete/<%= home._id %>" method="post" style="display:inline;">
-                      <button type="submit" class="btn-ghost-danger">Remove</button>
-                    </form>
+                  <div class="home-card-body">
+                    <div class="home-card-header">
+                      <h3><%= houseName %></h3>
+                      <span class="home-badge">New</span>
+                    </div>
+                    <p class="home-location"><%= location %></p>
+                    <div class="home-meta">
+                      <span class="home-price"><%= price %></span>
+                      <span class="home-rating"><%= rating %></span>
+                      <a href="/homes/<%= home._id %>" class="btn-cta" style="text-decoration: none; text-align: center;">Details</a>
+                      <form action="/favourites/delete/<%= home._id %>" method="post" style="display:inline;">
+                        <button type="submit" class="btn-ghost-danger">Remove</button>
+                      </form>
+                    </div>
                   </div>
-                </div>
-              </li>
-            <% }) %>
-          </ul>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
         </div>
       </div>
     </main>

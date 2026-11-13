@@ -6,6 +6,8 @@ node_modules/
 
 # User Uploads
 uploads/
+!uploads/images/
+!uploads/images/.gitkeep
 
 # Build directories
 dist/

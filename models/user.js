@@ -9,6 +9,9 @@ const userSchema = mongoose.Schema({
     type: String,
     required: true
   },
+  contactNo: {
+    type: String
+  },
   email: {
     type: String,
     required: true,
@@ -22,7 +25,7 @@ const userSchema = mongoose.Schema({
     type: String,
     required: true,
     enum: ['guest', 'host'],
-    default : 'guest'
+    default: 'guest'
   },
   favouriteHomes: [{
     type: mongoose.Schema.Types.ObjectId,

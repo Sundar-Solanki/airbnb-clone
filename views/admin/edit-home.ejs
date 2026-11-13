@@ -36,7 +36,7 @@
              <input
               type="text"
               id="PhotoURL"
-              value="<%= editing ? home.PhotoURL : '' %>"
+              value="<%= editing ? (Array.isArray(home.PhotoURL) ? (home.PhotoURL[0] || '') : (home.PhotoURL || '')) : '' %>"
               name="PhotoURL"
               placeholder="PhotoURL (or upload file below)"
               autocomplete="off"

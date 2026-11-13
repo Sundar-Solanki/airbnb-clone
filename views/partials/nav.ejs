@@ -9,10 +9,10 @@
               <li>
                 <a
                   href="/"
-                  class="<%= currentPage === 'home' ? 'active' : '' %>"
-                  style="text-decoration: none; color: <%= currentPage === 'home' ? '#ef4444' : '#64748b' %>; font-weight: 600; padding: 0.5rem 1rem; border-radius: 9999px; transition: all 0.2s; background-color: <%= currentPage === 'home' ? '#fef2f2' : 'transparent' %>; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"
+                  class="<%= (currentPage === 'home' || currentPage === 'index') ? 'active' : '' %>"
+                  style="text-decoration: none; color: <%= (currentPage === 'home' || currentPage === 'index') ? '#ef4444' : '#64748b' %>; font-weight: 600; padding: 0.5rem 1rem; border-radius: 9999px; transition: all 0.2s; background-color: <%= (currentPage === 'home' || currentPage === 'index') ? '#fef2f2' : 'transparent' %>; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"
                   onmouseover="this.style.backgroundColor='#fef2f2'; this.style.color='#ef4444'"
-                  onmouseout="this.style.backgroundColor='<%= currentPage === 'home' ? '#fef2f2' : 'transparent' %>'; this.style.color='<%= currentPage === 'home' ? '#ef4444' : '#64748b' %>'"
+                  onmouseout="this.style.backgroundColor='<%= (currentPage === 'home' || currentPage === 'index') ? '#fef2f2' : 'transparent' %>'; this.style.color='<%= (currentPage === 'home' || currentPage === 'index') ? '#ef4444' : '#64748b' %>'"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5ZM13 13.5A1.5 1.5 0 0 1 11.5 15h-9A1.5 1.5 0 0 1 1 13.5V8.207l.646.647a.5.5 0 0 0 .708-.708L8 1.707l5.646 5.647a.5.5 0 0 0 .708-.708L13 5.793V13.5Z"/></svg>
                   Home

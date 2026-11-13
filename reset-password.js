@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('./models/user');
 
-const DB_PATH = "mongodb+srv://solanki_db_user:Database%40203132@learndatabase.oy7zqnv.mongodb.net/Airbnb?appName=LearnDatabase";
+const DB_PATH = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/Airbnb";
 
 async function resetPassword() {
   try {

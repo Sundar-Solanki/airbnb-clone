@@ -11,7 +11,7 @@ exports.getLogin = (req, res, next) => {
     isLoggedIn: req.session.isLoggedIn,
     user: req.session.user
   });
-}
+};
 
 exports.postLogin = async (req, res, next) => {
   const { email, password } = req.body;
@@ -50,11 +50,12 @@ exports.postLogin = async (req, res, next) => {
       lastName: user.lastName,
       email: user.email,
       userType: user.userType,
-      favouriteHomes: user.favouriteHomes.map(id => id.toString())
+      favouriteHomes: (user.favouriteHomes || []).map(id => id ? id.toString() : '')
     };
+    
     req.session.save(err => {
-      if(err){
-        console.log('Session Save Error', err);
+      if (err) {
+        console.error('Session Save Error:', err);
       }
       res.redirect('/');
     });
@@ -67,27 +68,25 @@ exports.postLogin = async (req, res, next) => {
       oldInput: { email }
     });
   }
-}
+};
 
-exports.postLogout = (req,res,next) => {
+exports.postLogout = (req, res, next) => {
   req.session.destroy(err => {
-    if(err){
-      console.log('Session Destroy Error', err);
+    if (err) {
+      console.error('Session Destroy Error:', err);
     }
     res.redirect("/login");
   });
-}
+};
 
-exports.getSignup = (req,res,next) => {
+exports.getSignup = (req, res, next) => {
   res.render('auth/signup', {
     PageTitle: 'SignUp',
-    currentPage: 'SignUp',
-    currentPage: 'SignUp',
+    currentPage: 'signup',
     errors: [],
     oldInput: {}
   });
-}
-
+};
 
 exports.postSignup = async (req, res, next) => {
   const errors = validationResult(req);
@@ -95,13 +94,13 @@ exports.postSignup = async (req, res, next) => {
   if (!errors.isEmpty()) {
     return res.render('auth/signup', {
       PageTitle: 'SignUp',
-      currentPage: 'SignUp',
+      currentPage: 'signup',
       errors: errors.array(),
       oldInput: req.body
     });
   }
 
-  const { firstName, lastName, email, password, userType } = req.body;
+  const { firstName, lastName, contactNo, email, password, userType } = req.body;
 
   try {
     // Check if user already exists
@@ -109,7 +108,7 @@ exports.postSignup = async (req, res, next) => {
     if (existingUser) {
       return res.render('auth/signup', {
         PageTitle: 'SignUp',
-        currentPage: 'SignUp',
+        currentPage: 'signup',
         errors: [{ msg: 'Email already exists. Please use a different email.' }],
         oldInput: req.body
       });
@@ -122,6 +121,7 @@ exports.postSignup = async (req, res, next) => {
     const user = new User({
       firstName,
       lastName,
+      contactNo: contactNo || '',
       email,
       password: hashedPassword,
       userType
@@ -134,10 +134,9 @@ exports.postSignup = async (req, res, next) => {
     console.error('Error creating user:', error);
     return res.render('auth/signup', {
       PageTitle: 'SignUp',
-      currentPage: 'SignUp',
+      currentPage: 'signup',
       errors: [{ msg: 'An error occurred. Please try again.' }],
       oldInput: req.body
     });
   }
 };
-

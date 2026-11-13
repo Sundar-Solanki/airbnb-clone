@@ -13,7 +13,7 @@
             <ul class="homes-grid">
               <% registeredHouses.forEach(home=> {
                 const photoUrl = home.PhotoURL || home.photoUrl || '';
-                const houseName = home.homeName || 'Untitled stay';
+                const houseName = home.houseName || home.houseNames || home.homeName || 'Untitled stay';
                 const price = home.Price ? `$${home.Price} night` : 'Price coming soon';
                 const location = home.Location || 'Location not specified';
                 const rating = home.Rating ? `${home.Rating} ★` : 'New listing';
